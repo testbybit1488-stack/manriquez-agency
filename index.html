@@ -192,14 +192,96 @@ footer img{height:36px;width:auto}
   footer{padding-bottom:110px}
 }
 
+
+/* ===== ЖИВОЙ ФОН: золотые переливы, частицы, свет за мышкой ===== */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(130% 90% at 50% -20%,#1c1812 0%,#0d0c0d 45%,#09090B 75%)}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.bg .o1{width:62vmax;height:62vmax;left:-22vmax;top:-26vmax;background:radial-gradient(circle,rgba(221,184,117,.30),transparent 62%);animation:drift1 24s ease-in-out infinite alternate}
+.bg .o2{width:52vmax;height:52vmax;right:-20vmax;top:28vh;background:radial-gradient(circle,rgba(184,147,90,.26),transparent 62%);animation:drift2 31s ease-in-out infinite alternate}
+.bg .o3{width:46vmax;height:46vmax;left:18vw;bottom:-26vmax;background:radial-gradient(circle,rgba(246,231,200,.13),transparent 62%);animation:drift3 37s ease-in-out infinite alternate}
+.bg .o4{width:30vmax;height:30vmax;left:45vw;top:-10vmax;background:radial-gradient(circle,rgba(232,208,165,.10),transparent 62%);animation:drift2 28s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(20vw,24vh) scale(1.18)}}
+@keyframes drift2{to{transform:translate(-22vw,-18vh) scale(.88)}}
+@keyframes drift3{to{transform:translate(-14vw,-26vh) scale(1.12)}}
+.bg canvas{position:absolute;inset:0;width:100%;height:100%}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%)}
+.spot{position:fixed;left:0;top:0;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(221,184,117,.08),transparent 60%);transform:translate(var(--mx,-999px),var(--my,-999px));transition:opacity .6s;opacity:0}
+.spot.on{opacity:1}
+@media(hover:none){.spot{display:none}}
+
+/* линия прогресса, как в роликах */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;background:var(--goldGradH);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgba(221,184,117,.7)}
+
+/* ===== СТЕКЛО ===== */
+.card,.give,.who,.res,.step,.final .box,.chip,.faq{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.card{background:linear-gradient(160deg,rgba(40,38,36,.55),rgba(18,18,20,.35))}
+.give,.step{background:linear-gradient(160deg,rgba(36,34,32,.45),rgba(18,18,20,.25));border-color:rgba(232,208,165,.14)}
+.who{background:linear-gradient(160deg,rgba(40,38,36,.5),rgba(18,18,20,.3))}
+.res{background:radial-gradient(120% 90% at 0% 0%,rgba(221,184,117,.16),transparent 60%),linear-gradient(160deg,rgba(36,34,32,.5),rgba(18,18,20,.3))}
+.final .box{background:radial-gradient(70% 90% at 50% 0%,rgba(221,184,117,.2),transparent 70%),linear-gradient(180deg,rgba(32,32,36,.55),rgba(9,9,11,.35))}
+.chip{background:rgba(32,32,36,.4)}
+.faq{border-radius:32px;padding:10px 32px;border:1px solid rgba(232,208,165,.14);background:rgba(23,23,25,.35)}
+@media(max-width:600px){.faq{padding:6px 20px}}
+/* золотой кант, который вспыхивает к краю под мышкой + блик */
+.tilt{position:relative;transform-style:preserve-3d;transition:transform .7s var(--ease),border-color .4s}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(420px circle at var(--px,50%) var(--py,50%),rgba(246,231,200,.13),transparent 45%)}
+.tilt:hover::before{opacity:1}
+.tilt:hover{border-color:rgba(221,184,117,.55)}
+
+/* ===== ЗОЛОТО ЖИВЁТ БЛИКОМ ===== */
+.gold{background-image:linear-gradient(110deg,transparent 38%,rgba(255,251,240,.95) 50%,transparent 62%),var(--goldGrad);
+  background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:210% 0,0 0;animation:glint 6s var(--ease) infinite}
+@keyframes glint{0%,58%{background-position:210% 0,0 0}100%{background-position:-110% 0,0 0}}
+.accent{text-shadow:0 0 28px rgba(221,184,117,.25)}
+
+/* заголовок первого экрана — «призрачное проявление» с разлётом букв */
+.hero h1 .gold{display:inline-block;letter-spacing:.18em;opacity:0;filter:blur(14px);transition:letter-spacing 1.8s var(--ease),opacity 1.4s var(--ease),filter 1.4s var(--ease)}
+.hero h1.in .gold{letter-spacing:-.01em;opacity:1;filter:none}
+.hero h1 .accent{opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease) .7s,transform 1.2s var(--ease) .7s}
+.hero h1.in .accent{opacity:1;transform:none}
+
+/* кнопки: перелив и пробегающий блик */
+.btn-gold{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold::after{content:"";position:absolute;top:-50%;bottom:-50%;width:40%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:btnshine 4.2s var(--ease) infinite}
+@keyframes btnshine{0%,62%{left:-60%}100%{left:130%}}
+.btn-ghost{position:relative}
+.btn-ghost:hover{box-shadow:0 0 0 1px rgba(221,184,117,.4),0 10px 40px rgba(221,184,117,.15)}
+
+/* телефон: золотое сияние дышит, наклон за мышкой */
+.phone{transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.phone::after{content:"";position:absolute;inset:-30px;border-radius:70px;z-index:-1;background:radial-gradient(closest-side,rgba(221,184,117,.28),transparent);animation:breathe 5s ease-in-out infinite;filter:blur(20px)}
+@keyframes breathe{50%{opacity:.45}}
+
+/* бегущая лента */
+.ribbon-wrap{overflow:hidden;padding:34px 0;margin:-34px 0}
+.ribbon{position:relative;z-index:2;margin:0 -3vw;transform:rotate(-2deg);border-block:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(184,147,90,.18),rgba(246,231,200,.12),rgba(184,147,90,.18));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden}
+.ribbon .track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ribbon span{font:800 clamp(15px,1.6vw,20px)/1 Unbounded;text-transform:uppercase;letter-spacing:.06em;padding:22px 0;white-space:nowrap;color:var(--champagne)}
+.ribbon i{font-style:normal;color:var(--gold);margin:0 28px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* линия у надписей прорисовывается */
+.eyebrow::before{transition:width 1.2s var(--ease) .2s}
+.eyebrow.rv:not(.in)::before{width:0}
+/* номера шагов загораются по очереди */
+.step::before{transition:filter 1s var(--ease)}
+.step:not(.in)::before{filter:blur(8px)}
+
 /* появление при прокрутке — «призрачное проявление», как в роликах */
 .rv{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
 .rv.in{opacity:1;transform:none;filter:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv,.hero h1 .gold,.hero h1 .accent{opacity:1;transform:none;filter:none;letter-spacing:normal}html{scroll-behavior:auto}.bg canvas,.spot{display:none}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><canvas id="dust"></canvas></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header id="top">
   <div class="wrap nav">
@@ -217,8 +299,6 @@ footer img{height:36px;width:auto}
 <main>
   <!-- 1. Первый экран -->
   <section class="hero">
-    <div class="glow" style="width:620px;height:620px;left:-200px;top:-120px;background:rgba(221,184,117,.13)"></div>
-    <div class="glow" style="width:520px;height:520px;right:-160px;bottom:-160px;background:rgba(184,147,90,.12)"></div>
     <div class="wrap">
       <div>
         <span class="eyebrow rv">TikTok LIVE агентство</span>
@@ -246,6 +326,8 @@ footer img{height:36px;width:auto}
     </div>
   </section>
 
+  <div class="ribbon-wrap"><div class="ribbon" aria-hidden="true"><div class="track"><span>Обучение<i>✦</i></span><span>Продюсирование<i>✦</i></span><span>Авторская стратегия<i>✦</i></span><span>Бонусы и подарки<i>✦</i></span><span>18+<i>✦</i></span><span>Любая страна<i>✦</i></span><span>Опыт не важен<i>✦</i></span><span>Нужен только телефон<i>✦</i></span><span>Обучение<i>✦</i></span><span>Продюсирование<i>✦</i></span><span>Авторская стратегия<i>✦</i></span><span>Бонусы и подарки<i>✦</i></span><span>18+<i>✦</i></span><span>Любая страна<i>✦</i></span><span>Опыт не важен<i>✦</i></span><span>Нужен только телефон<i>✦</i></span></div></div></div>
+
   <!-- 2. Два пути -->
   <section id="paths">
     <div class="wrap">
@@ -255,14 +337,14 @@ footer img{height:36px;width:auto}
         <p class="lead rv d2">Неважно, выходила ли ты в эфир раньше: мы подберём стратегию под твою точку старта.</p>
       </div>
       <div class="paths">
-        <article class="card rv">
+        <article class="card rv tilt">
           <span class="num">ПУТЬ 01</span>
           <h3>С нуля</h3>
           <p>Никогда не стримила? Научим всему: от первого эфира до стабильного дохода. Опыт не нужен — нужны желание и обычный телефон.</p>
           <span class="tag">Обучение</span>
           <span class="big">01</span>
         </article>
-        <article class="card rv d1">
+        <article class="card rv d1 tilt">
           <span class="num">ПУТЬ 02</span>
           <h3>Уже стримишь</h3>
           <p>Уже выходишь в LIVE? Возьмём тебя в команду и поможем вырасти: продюсирование, стратегия и поддержка агентства.</p>
@@ -281,22 +363,22 @@ footer img{height:36px;width:auto}
         <h2 class="display rv d1">Учим зарабатывать. <span class="gold">Помогаем расти</span></h2>
       </div>
       <div class="gives">
-        <div class="give rv">
+        <div class="give tilt rv">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
           <h4>Обучение</h4>
           <p>Как вести эфир, держать зрителей и зарабатывать на подарках.</p>
         </div>
-        <div class="give rv d1">
+        <div class="give tilt rv d1">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
           <h4>Продюсирование</h4>
           <p>Развиваем тебя как автора: образ, формат, рост аудитории.</p>
         </div>
-        <div class="give rv d2">
+        <div class="give tilt rv d2">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
           <h4>Авторская стратегия</h4>
           <p>Особый подход к каждому автору — без шаблонов «для всех».</p>
         </div>
-        <div class="give rv d3">
+        <div class="give tilt rv d3">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/></svg></div>
           <h4>Бонусы и подарки</h4>
           <p>Денежные бонусы и ценные подарки для наших стримеров.</p>
@@ -329,19 +411,19 @@ footer img{height:36px;width:auto}
         <h2 class="display rv d1">Результаты наших девушек <span class="accent">говорят за нас</span></h2>
       </div>
       <div class="results">
-        <div class="res rv">
+        <div class="res tilt rv">
           <span class="eyebrow">Маша</span>
-          <div class="sum gold">$2K</div>
+          <div class="sum gold" data-count="2" data-pre="$" data-post="K">$2K</div>
           <p>Результат стримера агентства.</p>
           <a href="https://www.instagram.com/stories/highlights/18014175710778804/" target="_blank" rel="noopener">Смотреть историю →</a>
         </div>
-        <div class="res rv d1">
+        <div class="res tilt rv d1">
           <span class="eyebrow">За 3 недели</span>
-          <div class="sum gold">$3 500</div>
+          <div class="sum gold" data-count="3500" data-pre="$" data-post="">$3 500</div>
           <p>Результат за три недели работы с агентством.</p>
           <a href="https://www.instagram.com/stories/highlights/18123314243073171/" target="_blank" rel="noopener">Смотреть историю →</a>
         </div>
-        <div class="res quote rv d2">
+        <div class="res quote tilt rv d2">
           <span class="eyebrow">Отзывы</span>
           <p class="q" style="margin:18px 0 6px">Что говорят наши девушки</p>
           <a href="https://www.instagram.com/stories/highlights/18101835563404259/" target="_blank" rel="noopener">Читать отзывы в Instagram →</a>
@@ -358,9 +440,9 @@ footer img{height:36px;width:auto}
         <h2 class="display rv d1">Три шага <span class="accent">до первого эфира</span></h2>
       </div>
       <div class="steps">
-        <div class="step rv"><h4>Заполни анкету</h4><p>Открой нашего Telegram-бота и ответь на несколько вопросов — это займёт пару минут.</p></div>
-        <div class="step rv d1"><h4>Мы свяжемся</h4><p>Изучим анкету и напишем тебе, чтобы обсудить старт.</p></div>
-        <div class="step rv d2"><h4>Старт в LIVE</h4><p>Получишь стратегию под себя и начнёшь путь в TikTok LIVE вместе с агентством.</p></div>
+        <div class="step tilt rv"><h4>Заполни анкету</h4><p>Открой нашего Telegram-бота и ответь на несколько вопросов — это займёт пару минут.</p></div>
+        <div class="step tilt rv d1"><h4>Мы свяжемся</h4><p>Изучим анкету и напишем тебе, чтобы обсудить старт.</p></div>
+        <div class="step tilt rv d2"><h4>Старт в LIVE</h4><p>Получишь стратегию под себя и начнёшь путь в TikTok LIVE вместе с агентством.</p></div>
       </div>
     </div>
   </section>
@@ -425,6 +507,9 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 // появление при прокрутке
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
 document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+// страховка: то, что уже на экране при загрузке, показать сразу (не ждать наблюдателя)
+const showVisible = () => document.querySelectorAll(".rv:not(.in)").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { el.classList.add("in"); io.unobserve(el); } });
+requestAnimationFrame(showVisible); setTimeout(showVisible, 600);
 
 // звук ролика
 const v = document.getElementById("reel"), b = document.getElementById("sound");
@@ -435,6 +520,77 @@ b.addEventListener("click", () => {
   b.setAttribute("aria-label", v.muted ? "Включить звук" : "Выключить звук");
 });
 document.getElementById("y").textContent = new Date().getFullYear();
+
+// ===== живой фон и анимации =====
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+// линия прогресса
+const bar = document.getElementById("progress");
+const prog = () => bar.style.setProperty("--p", Math.min(1, scrollY / (document.body.scrollHeight - innerHeight || 1)));
+addEventListener("scroll", prog, { passive: true }); prog();
+
+// золотая пыль: медленно поднимается и мерцает
+(() => {
+  const c = document.getElementById("dust"); if (reduce || !c) return;
+  const x = c.getContext("2d"); let W, H, dpr, P = [], raf = 0;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr; };
+  const N = () => Math.round(Math.min(90, innerWidth / 16));
+  const mk = (y) => ({ x: Math.random() * W, y: y ?? Math.random() * H, r: (Math.random() * 1.6 + .4) * dpr, vy: -(Math.random() * .25 + .06) * dpr,
+    vx: (Math.random() - .5) * .12 * dpr, t: Math.random() * 6.28, s: Math.random() * .02 + .008 });
+  size(); P = Array.from({ length: N() }, () => mk());
+  addEventListener("resize", () => { size(); P = Array.from({ length: N() }, () => mk()); });
+  const draw = () => {
+    x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy; p.t += p.s;
+      if (p.y < -10) Object.assign(p, mk(H + 10));
+      const a = .25 + .55 * (.5 + .5 * Math.sin(p.t));
+      const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, `rgba(246,231,200,${a})`); g.addColorStop(.35, `rgba(221,184,117,${a * .45})`); g.addColorStop(1, "rgba(221,184,117,0)");
+      x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r * 4, 0, 6.283); x.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  draw();
+  document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) draw(); });
+})();
+
+// свет за мышкой
+if (fine && !reduce) {
+  const sp = document.getElementById("spot");
+  addEventListener("pointermove", (e) => { sp.style.setProperty("--mx", e.clientX + "px"); sp.style.setProperty("--my", e.clientY + "px"); sp.classList.add("on"); }, { passive: true });
+  document.addEventListener("pointerleave", () => sp.classList.remove("on"));
+}
+
+// наклон карточек и телефона за мышкой + блик
+if (fine && !reduce) {
+  const tilt = (el, max) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--px", px * 100 + "%"); el.style.setProperty("--py", py * 100 + "%");
+      el.style.transition = "transform .15s ease-out, border-color .4s";
+      el.style.transform = `perspective(1000px) rotateX(${(.5 - py) * max}deg) rotateY(${(px - .5) * max}deg) translateY(-4px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transition = ""; el.style.transform = ""; });
+  };
+  document.querySelectorAll(".tilt").forEach((el) => tilt(el, 7));
+  const ph = document.querySelector(".phone"); if (ph) tilt(ph, 10);
+}
+
+// счётчики сумм
+const fmt = (n) => n.toLocaleString("ru-RU").replace(/\u00a0/g, " ");
+const cio = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = +el.dataset.count, pre = el.dataset.pre || "", post = el.dataset.post || "";
+  if (reduce) return;
+  const t0 = performance.now(), D = 1600;
+  const step = (t) => { const k = Math.min(1, (t - t0) / D), v = 1 - Math.pow(1 - k, 4);
+    el.textContent = pre + fmt(Math.round(to * v)) + post; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el));
+
 </script>
 </body>
 </html>

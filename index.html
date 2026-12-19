@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANRIQUEZ AGENCY — TikTok LIVE агентство</title>
+<meta name="description" content="Развиваем TikTok LIVE стримеров с нуля и усиливаем тех, кто уже в эфире. Обучение, продюсирование, авторская стратегия. 18+, любая страна, нужен только телефон.">
+<meta name="theme-color" content="#09090B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MANRIQUEZ AGENCY — будь собой, остальному научим">
+<meta property="og:description" content="TikTok LIVE агентство: обучение, продюсирование, авторская стратегия. Опыт не важен — нужен только телефон.">
+<meta property="og:image" content="https://testbybit1488-stack.github.io/manriquez-agency/assets/reel_poster.jpg">
+<meta property="og:url" content="https://testbybit1488-stack.github.io/manriquez-agency/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=Unbounded:wght@500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --black:#09090B; --graphite:#171719; --graphite2:#202024;
+  --milk:#FAFAF8; --muted:rgba(250,250,248,.64); --faint:rgba(250,250,248,.1);
+  --champagne:#E8D0A5; --gold:#DDB875; --goldDeep:#B8935A; --line:rgba(232,208,165,.24);
+  --goldGrad:linear-gradient(180deg,#F6E7C8 0%,#E8D0A5 38%,#DDB875 68%,#B8935A 100%);
+  --goldGradH:linear-gradient(90deg,#B8935A 0%,#E8D0A5 30%,#F6E7C8 50%,#DDB875 75%,#B8935A 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--milk);font:500 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+
+/* плёночное зерно и тёплое свечение — как в роликах */
+body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+/* типографика */
+.eyebrow{font:700 12px/1 Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.display{font-family:Unbounded,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+.gold{background:var(--goldGrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.accent{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;color:var(--gold);text-transform:none;letter-spacing:0}
+h2.display{font-size:clamp(30px,4.6vw,56px);margin:18px 0 20px}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:620px}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;
+  font:800 15px/1 Manrope;letter-spacing:.04em;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .3s;white-space:nowrap}
+.btn-gold{background:var(--goldGradH);background-size:200% 100%;color:#141414;box-shadow:0 10px 40px rgba(221,184,117,.25)}
+.btn-gold:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 18px 60px rgba(221,184,117,.4)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--milk);background:rgba(23,23,25,.5);backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+/* шапка */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(9,9,11,.78);backdrop-filter:blur(16px);border-color:var(--faint)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand img{height:44px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:15px;color:var(--muted)}
+.nav ul a:hover{color:var(--milk)}
+.nav .btn{height:46px;padding:0 22px;font-size:13px}
+@media(max-width:900px){.nav ul{display:none}}
+
+/* первый экран */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,7.4vw,104px);margin:26px 0 6px}
+.hero h1 .accent{display:block;font-size:.56em;margin-top:10px}
+.hero .lead{margin:26px 0 38px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:42px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(32,32,36,.7),rgba(23,23,25,.7));font-weight:700;font-size:14px}
+.chip b{color:var(--gold)}
+
+/* телефон с роликом */
+.phone{position:relative;justify-self:center;width:min(340px,100%);aspect-ratio:9/19.2;border-radius:48px;padding:12px;
+  background:linear-gradient(160deg,#2a2a2f,#0d0d10);box-shadow:0 0 0 1.5px var(--line),0 50px 120px rgba(0,0,0,.7),0 0 120px rgba(221,184,117,.12)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:38px;background:#000}
+.phone .sound{position:absolute;bottom:30px;right:28px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(9,9,11,.6);backdrop-filter:blur(8px);color:var(--milk);display:grid;place-items:center;cursor:pointer}
+.phone .sound svg{width:20px;height:20px}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:50px;text-align:center}
+  .hero .eyebrow{justify-content:center}
+  .hero .lead{margin-inline:auto}
+  .cta-row,.facts{justify-content:center}
+  .phone{width:min(300px,82vw)}
+}
+
+/* секции */
+section{position:relative;padding:clamp(80px,11vw,140px) 0}
+.sec-head{max-width:760px;margin-bottom:56px}
+.center{text-align:center;margin-inline:auto}
+.center .eyebrow{justify-content:center}
+.center .lead{margin-inline:auto}
+
+/* два пути */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{position:relative;border-radius:32px;padding:40px;border:1.5px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,rgba(32,32,36,.85),rgba(23,23,25,.85));box-shadow:0 30px 80px rgba(0,0,0,.45);
+  transition:transform .7s var(--ease),border-color .4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(221,184,117,.55)}
+.card .num{font:800 14px/1 Unbounded;color:var(--gold);letter-spacing:.1em}
+.card h3{font:800 clamp(24px,2.6vw,32px)/1.1 Unbounded;text-transform:uppercase;margin:22px 0 14px}
+.card p{color:var(--muted)}
+.card .tag{display:inline-block;margin-top:26px;padding:8px 14px;border-radius:999px;background:var(--goldGradH);color:#141414;font-weight:800;font-size:13px}
+.card .big{position:absolute;right:-10px;bottom:-40px;font:800 180px/1 Unbounded;color:rgba(221,184,117,.06);pointer-events:none}
+@media(max-width:800px){.paths{grid-template-columns:1fr}.card{padding:32px 26px}}
+
+/* что даём */
+.gives{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.give{border-radius:28px;padding:30px 26px;border:1px solid var(--faint);background:rgba(23,23,25,.6);transition:border-color .4s,background .4s}
+.give:hover{border-color:var(--line);background:rgba(32,32,36,.7)}
+.give .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(221,184,117,.1);border:1px solid var(--line);margin-bottom:22px}
+.give .ico svg{width:24px;height:24px;stroke:var(--gold)}
+.give h4{font:700 18px/1.25 Unbounded;margin-bottom:10px}
+.give p{color:var(--muted);font-size:15px}
+@media(max-width:1000px){.gives{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gives{grid-template-columns:1fr}}
+
+/* кого ищем */
+.who{display:grid;grid-template-columns:repeat(4,1fr);border-radius:32px;border:1.5px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,rgba(32,32,36,.7),rgba(23,23,25,.7))}
+.who div{padding:38px 28px;border-right:1px solid var(--faint)}
+.who div:last-child{border-right:0}
+.who b{display:block;font:800 clamp(34px,4vw,52px)/1 Unbounded;margin-bottom:14px}
+.who span{color:var(--muted);font-weight:600}
+@media(max-width:560px){.who div{padding:26px 18px}.who b{font-size:30px}.who span{font-size:15px}}
+@media(max-width:900px){.who{grid-template-columns:1fr 1fr}.who div:nth-child(2){border-right:0}.who div:nth-child(-n+2){border-bottom:1px solid var(--faint)}}
+
+/* результаты */
+.results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.res{border-radius:32px;padding:36px 32px;border:1.5px solid var(--line);background:radial-gradient(120% 90% at 0% 0%,rgba(221,184,117,.14),transparent 60%),var(--graphite)}
+.res .sum{font:800 clamp(40px,5vw,64px)/1 Unbounded;margin:18px 0 10px}
+.res p{color:var(--muted)}
+.res a{display:inline-flex;margin-top:22px;color:var(--champagne);font-weight:700;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.res.quote{display:flex;flex-direction:column;justify-content:center}
+.res.quote .q{font:700 italic clamp(26px,2.6vw,34px)/1.25 "Playfair Display",serif;color:var(--milk)}
+@media(max-width:900px){.results{grid-template-columns:1fr}}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:36px 30px;border-radius:28px;border:1px solid var(--faint);background:rgba(23,23,25,.6)}
+.step::before{counter-increment:s;content:"0" counter(s);font:800 44px/1 Unbounded;display:block;margin-bottom:22px;
+  background:var(--goldGrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h4{font:700 19px/1.25 Unbounded;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+
+/* вопросы */
+.faq{max-width:820px;margin-inline:auto}
+details{border-bottom:1px solid var(--faint)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 4px;font:700 clamp(17px,1.8vw,20px)/1.35 Manrope}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
+summary i::before{content:"+";font:500 22px/1 Manrope;color:var(--gold)}
+details[open] summary i{transform:rotate(45deg);background:rgba(221,184,117,.1)}
+details p{padding:0 4px 26px;color:var(--muted);max-width:680px}
+
+/* финальный призыв */
+.final{text-align:center;overflow:hidden}
+.final .box{position:relative;border-radius:44px;padding:clamp(56px,8vw,100px) 24px;border:1.5px solid var(--line);
+  background:radial-gradient(70% 90% at 50% 0%,rgba(221,184,117,.18),transparent 70%),linear-gradient(180deg,var(--graphite2),var(--black))}
+.final img{height:90px;width:auto;margin:0 auto 34px}
+.final h2{font-size:clamp(38px,6.4vw,84px);margin:0}
+.final .accent{font-size:clamp(24px,3.2vw,40px);display:block;margin:12px 0 36px}
+.final .cta-row{justify-content:center}
+
+/* подвал */
+footer{padding:50px 0 calc(50px + env(safe-area-inset-bottom));border-top:1px solid var(--faint);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+footer img{height:36px;width:auto}
+.socials{display:flex;gap:12px}
+.socials a{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .3s,background .3s}
+.socials a:hover{border-color:var(--gold);background:rgba(221,184,117,.08)}
+.socials svg{width:20px;height:20px;fill:var(--milk)}
+
+/* липкая кнопка на телефоне */
+.sticky-cta{display:none}
+@media(max-width:700px){
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;
+    transform:translateY(140%);transition:transform .6s var(--ease)}
+  .sticky-cta.show{transform:none}
+  .sticky-cta .btn{width:100%}
+  footer{padding-bottom:110px}
+}
+
+/* появление при прокрутке — «призрачное проявление», как в роликах */
+.rv{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="MANRIQUEZ AGENCY"><img src="assets/logo.webp" alt="MANRIQUEZ AGENCY" width="70" height="44"></a>
+    <ul>
+      <li><a href="#paths">Для кого</a></li>
+      <li><a href="#gives">Что даём</a></li>
+      <li><a href="#results">Результаты</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://t.me/Manriquez_Agency_bot" target="_blank" rel="noopener">Оставить заявку</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Первый экран -->
+  <section class="hero">
+    <div class="glow" style="width:620px;height:620px;left:-200px;top:-120px;background:rgba(221,184,117,.13)"></div>
+    <div class="glow" style="width:520px;height:520px;right:-160px;bottom:-160px;background:rgba(184,147,90,.12)"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow rv">TikTok LIVE агентство</span>
+        <h1 class="display rv d1"><span class="gold">Будь собой</span><span class="accent">остальному научим</span></h1>
+        <p class="lead rv d2">Развиваем стримеров в TikTok LIVE с нуля и усиливаем тех, кто уже выходит в эфир. Авторская стратегия и особый подход к каждой.</p>
+        <div class="cta-row rv d3">
+          <a class="btn btn-gold" href="https://t.me/Manriquez_Agency_bot" target="_blank" rel="noopener">Заполнить анкету
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://t.me/manriquez_agency" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+        <div class="facts rv d3">
+          <span class="chip"><b>18+</b></span>
+          <span class="chip">Любая страна</span>
+          <span class="chip">Опыт не важен</span>
+          <span class="chip">Нужен только телефон</span>
+        </div>
+      </div>
+      <div class="phone rv d2">
+        <video id="reel" src="assets/reel.mp4" poster="assets/reel_poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <button class="sound" id="sound" aria-label="Включить звук">
+          <svg id="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+          <svg id="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Два пути -->
+  <section id="paths">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Для кого</span>
+        <h2 class="display rv d1">Два пути <span class="accent">в агентство</span></h2>
+        <p class="lead rv d2">Неважно, выходила ли ты в эфир раньше: мы подберём стратегию под твою точку старта.</p>
+      </div>
+      <div class="paths">
+        <article class="card rv">
+          <span class="num">ПУТЬ 01</span>
+          <h3>С нуля</h3>
+          <p>Никогда не стримила? Научим всему: от первого эфира до стабильного дохода. Опыт не нужен — нужны желание и обычный телефон.</p>
+          <span class="tag">Обучение</span>
+          <span class="big">01</span>
+        </article>
+        <article class="card rv d1">
+          <span class="num">ПУТЬ 02</span>
+          <h3>Уже стримишь</h3>
+          <p>Уже выходишь в LIVE? Возьмём тебя в команду и поможем вырасти: продюсирование, стратегия и поддержка агентства.</p>
+          <span class="tag">Продюсирование</span>
+          <span class="big">02</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Что даём -->
+  <section id="gives" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Что даёт агентство</span>
+        <h2 class="display rv d1">Учим зарабатывать. <span class="gold">Помогаем расти</span></h2>
+      </div>
+      <div class="gives">
+        <div class="give rv">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+          <h4>Обучение</h4>
+          <p>Как вести эфир, держать зрителей и зарабатывать на подарках.</p>
+        </div>
+        <div class="give rv d1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+          <h4>Продюсирование</h4>
+          <p>Развиваем тебя как автора: образ, формат, рост аудитории.</p>
+        </div>
+        <div class="give rv d2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
+          <h4>Авторская стратегия</h4>
+          <p>Особый подход к каждому автору — без шаблонов «для всех».</p>
+        </div>
+        <div class="give rv d3">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/></svg></div>
+          <h4>Бонусы и подарки</h4>
+          <p>Денежные бонусы и ценные подарки для наших стримеров.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Кого ищем -->
+  <section id="who" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Кого ищем</span>
+        <h2 class="display rv d1">Порог входа — <span class="accent">ты сама</span></h2>
+      </div>
+      <div class="who rv">
+        <div><b class="gold">18+</b><span>возраст от 18 лет</span></div>
+        <div><b class="gold">Любая</b><span>страна — работаем со всеми</span></div>
+        <div><b class="gold">0</b><span>опыта нужно для старта</span></div>
+        <div><b class="gold">1</b><span>обычный телефон — и всё</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Результаты -->
+  <section id="results" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Результаты</span>
+        <h2 class="display rv d1">Результаты наших девушек <span class="accent">говорят за нас</span></h2>
+      </div>
+      <div class="results">
+        <div class="res rv">
+          <span class="eyebrow">Маша</span>
+          <div class="sum gold">$2K</div>
+          <p>Результат стримера агентства.</p>
+          <a href="https://www.instagram.com/stories/highlights/18014175710778804/" target="_blank" rel="noopener">Смотреть историю →</a>
+        </div>
+        <div class="res rv d1">
+          <span class="eyebrow">За 3 недели</span>
+          <div class="sum gold">$3 500</div>
+          <p>Результат за три недели работы с агентством.</p>
+          <a href="https://www.instagram.com/stories/highlights/18123314243073171/" target="_blank" rel="noopener">Смотреть историю →</a>
+        </div>
+        <div class="res quote rv d2">
+          <span class="eyebrow">Отзывы</span>
+          <p class="q" style="margin:18px 0 6px">Что говорят наши девушки</p>
+          <a href="https://www.instagram.com/stories/highlights/18101835563404259/" target="_blank" rel="noopener">Читать отзывы в Instagram →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Как начать -->
+  <section id="steps" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Как начать</span>
+        <h2 class="display rv d1">Три шага <span class="accent">до первого эфира</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step rv"><h4>Заполни анкету</h4><p>Открой нашего Telegram-бота и ответь на несколько вопросов — это займёт пару минут.</p></div>
+        <div class="step rv d1"><h4>Мы свяжемся</h4><p>Изучим анкету и напишем тебе, чтобы обсудить старт.</p></div>
+        <div class="step rv d2"><h4>Старт в LIVE</h4><p>Получишь стратегию под себя и начнёшь путь в TikTok LIVE вместе с агентством.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Вопросы -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow rv">Вопросы</span>
+        <h2 class="display rv d1">Частые вопросы</h2>
+      </div>
+      <div class="faq rv">
+        <details><summary>У меня нет опыта. Меня возьмут?<i></i></summary><p>Да. Опыт не важен: мы развиваем стримеров с нуля и учим всему, что нужно для эфиров.</p></details>
+        <details><summary>Я уже стримлю. Мне подойдёт агентство?<i></i></summary><p>Да. Мы берём и готовых стримеров: помогаем вырасти за счёт продюсирования и авторской стратегии.</p></details>
+        <details><summary>Какая техника нужна?<i></i></summary><p>Обычный телефон. Дорогая камера и свет для старта не нужны.</p></details>
+        <details><summary>Из какой страны можно?<i></i></summary><p>Из любой. Возраст — от 18 лет.</p></details>
+        <details><summary>Как подать заявку?<i></i></summary><p>Нажми «Заполнить анкету» — откроется наш Telegram-бот, там короткая анкета. Остались вопросы — пиши нам в Telegram.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Финальный призыв -->
+  <section class="final" style="padding-top:0">
+    <div class="wrap">
+      <div class="box rv">
+        <div class="glow" style="width:500px;height:300px;left:50%;top:-120px;transform:translateX(-50%);background:rgba(221,184,117,.16)"></div>
+        <img src="assets/logo.webp" alt="" width="143" height="90" style="position:relative">
+        <h2 class="display gold" style="position:relative">Будь собой</h2>
+        <span class="accent" style="position:relative">остальному научим</span>
+        <div class="cta-row" style="position:relative">
+          <a class="btn btn-gold" href="https://t.me/Manriquez_Agency_bot" target="_blank" rel="noopener">Оставить заявку</a>
+          <a class="btn btn-ghost" href="https://t.me/manriquez_agency" target="_blank" rel="noopener">Задать вопрос</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.webp" alt="MANRIQUEZ AGENCY" width="57" height="36">
+    <div>© <span id="y">2026</span> MANRIQUEZ AGENCY · Развитие TikTok LIVE стримеров</div>
+    <div class="socials">
+      <a href="https://t.me/manriquez_agency" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg></a>
+      <a href="https://www.instagram.com/manriquez_agency/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a>
+      <a href="https://www.tiktok.com/@manriquez_agency" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky"><a class="btn btn-gold" href="https://t.me/Manriquez_Agency_bot" target="_blank" rel="noopener">Заполнить анкету</a></div>
+
+<script>
+// шапка и липкая кнопка
+const hdr = document.querySelector("header"), sticky = document.getElementById("sticky");
+const onScroll = () => {
+  hdr.classList.toggle("scrolled", scrollY > 20);
+  sticky.classList.toggle("show", scrollY > innerHeight * 0.7 && innerHeight + scrollY < document.body.scrollHeight - 260);
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// появление при прокрутке
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+// звук ролика
+const v = document.getElementById("reel"), b = document.getElementById("sound");
+b.addEventListener("click", () => {
+  v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; v.play(); }
+  document.getElementById("ico-off").style.display = v.muted ? "" : "none";
+  document.getElementById("ico-on").style.display = v.muted ? "none" : "";
+  b.setAttribute("aria-label", v.muted ? "Включить звук" : "Выключить звук");
+});
+document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

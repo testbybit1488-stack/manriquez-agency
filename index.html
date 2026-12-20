@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&family=Unbounded:wght@500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 :root{
   --bg:#EFE4D3; --ivory:#F6EEE2; --blush:#E8D0A5; --peach:#EFDDBF; --champ:#EEDFC8; --lav:#E5D6BD;
@@ -65,7 +65,7 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
 .gold{background-image:linear-gradient(110deg,transparent 38%,rgba(255,250,235,.95) 50%,transparent 62%),var(--roseGold);
   background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:210% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glint 6s var(--ease) infinite}
 @keyframes glint{0%,58%{background-position:210% 0,0 0}100%{background-position:-110% 0,0 0}}
-.accent{font-family:"Great Vibes",cursive;font-style:normal;font-weight:400;font-size:1.5em;line-height:.9;color:var(--rose);text-transform:none;letter-spacing:0}
+.accent{font-family:Unbounded,sans-serif;font-style:normal;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:-.01em}
 h2.display{font-size:clamp(28px,4.2vw,52px);margin:18px 0 20px}
 .lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:620px}
 
@@ -106,7 +106,7 @@ header.scrolled{background:rgba(239,228,211,.78);-webkit-backdrop-filter:blur(18
 .hero h1{font-size:clamp(46px,7.2vw,100px);margin:26px 0 6px}
 .hero h1 .gold{display:inline-block;letter-spacing:.18em;opacity:0;filter:blur(14px);transition:letter-spacing 1.8s var(--ease),opacity 1.4s var(--ease),filter 1.4s var(--ease)}
 .hero h1.in .gold{letter-spacing:-.01em;opacity:1;filter:none}
-.hero h1 .accent{display:block;font-size:.75em;margin-top:12px;opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease) .7s,transform 1.2s var(--ease) .7s}
+.hero h1 .accent{display:block;font-size:.4em;margin-top:12px;opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease) .7s,transform 1.2s var(--ease) .7s}
 .hero h1.in .accent{opacity:1;transform:none}
 .hero .lead{margin:26px 0 38px}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
@@ -199,7 +199,7 @@ section{position:relative;padding:clamp(80px,11vw,140px) 0}
 .res p{color:var(--muted)}
 .res a{display:inline-flex;margin-top:22px;color:var(--rose);font-weight:700;font-size:14px;border-bottom:1px solid rgba(184,147,90,.35);padding-bottom:3px}
 .res.quote{display:flex;flex-direction:column;justify-content:center}
-.res.quote .q{font:400 clamp(39px,3.9vw,51px)/1.15 "Great Vibes",cursive;color:var(--ink)}
+.res.quote .q{font:700 clamp(22px,2.2vw,28px)/1.2 Unbounded,sans-serif;text-transform:uppercase;color:var(--ink)}
 @media(max-width:900px){.results{grid-template-columns:1fr}}
 
 /* шаги */
@@ -230,7 +230,7 @@ details p{padding:0 4px 26px;color:var(--muted);max-width:680px}
   background:radial-gradient(70% 90% at 50% 0%,rgba(221,184,117,.38),transparent 70%),linear-gradient(180deg,rgba(255,248,236,.5),rgba(255,248,236,.3))}
 .final img{height:90px;width:auto;margin:0 auto 34px;filter:brightness(.62) contrast(1.35) saturate(1.2) drop-shadow(0 1px 1px rgba(255,248,236,.6))}
 .final h2{font-size:clamp(38px,6.2vw,82px);margin:0}
-.final .accent{font-size:clamp(36px,4.8vw,60px);display:block;margin:12px 0 36px}
+.final .accent{font-size:clamp(20px,2.6vw,32px);display:block;margin:12px 0 36px}
 .final .cta-row{justify-content:center}
 
 /* подвал */

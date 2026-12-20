@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MANRIQUEZ AGENCY — TikTok LIVE агентство</title>
-<meta name="description" content="Международное TikTok LIVE агентство. Учим стримить с нуля и помогаем расти тем, кто уже в эфире: обучение, продюсирование, личная стратегия. 18+, любая страна, нужен только телефон.">
+<meta name="description" content="Международное TikTok LIVE агентство. Учим стримить с нуля и помогаем расти тем, кто уже в эфире: обучение, продюсирование, личная стратегия. От 18 лет, любая страна, нужен только телефон.">
 <meta name="theme-color" content="#EFE4D3">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MANRIQUEZ AGENCY — будь собой, остальному научим">
@@ -151,7 +151,7 @@ header.scrolled{background:rgba(239,228,211,.8);-webkit-backdrop-filter:blur(18p
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:700;font-size:14px;color:var(--ink)}
-.chip b{color:var(--rose-t)}
+.chip b{color:inherit;font-weight:inherit}
 
 /* телефон с роликом: графитовая рамка с золотой каймой, сияние, наклон за мышкой */
 .phone-wrap{justify-self:center;width:min(380px,100%)}
@@ -192,13 +192,22 @@ header.scrolled{background:rgba(239,228,211,.8);-webkit-backdrop-filter:blur(18p
 @media(min-width:1800px){.hero h1{font-size:clamp(104px,5.6vw,136px)}.phone-wrap{width:440px}.hero .lead{font-size:21px;max-width:680px}.hero .wrap{gap:90px}.hero h1 .accent{font-size:44px}}
 
 /* бегущая лента */
-.ribbon-wrap{overflow:hidden;padding:34px 0;margin:-34px 0}
+.ribbon-wrap{overflow:hidden;padding:34px 0 18px;margin:-34px 0 0}
 .ribbon{position:relative;z-index:2;margin:0 -4vw;transform:rotate(-2deg);border-block:1px solid rgba(221,184,117,.35);
   background:linear-gradient(90deg,var(--ink-lo),var(--ink-hi),var(--ink-lo));overflow:hidden}
-.ribbon .track{display:flex;width:max-content;animation:marquee 38s linear infinite}
-.ribbon span{font:700 clamp(14px,1.5vw,19px)/1 Unbounded;text-transform:uppercase;letter-spacing:.06em;padding:22px 0;white-space:nowrap;color:#E8D0A5}
-.ribbon i{font-style:normal;color:#DDB875;margin:0 28px}
-@keyframes marquee{to{transform:translateX(-50%)}}
+.ribbon .track{align-items:center}
+.ribbon:hover .track,.ribbon:focus-within .track,.ribbon.hold .track{animation-play-state:paused}
+.ribbon .it{font:700 clamp(14px,1.5vw,19px)/1 Unbounded;text-transform:uppercase;letter-spacing:.06em;padding:12px 18px;margin:10px 0;border-radius:999px;white-space:nowrap;color:#E8D0A5;cursor:pointer;outline:none;transition:background .35s,color .35s,box-shadow .35s}
+.ribbon .it:hover,.ribbon .it:focus-visible,.ribbon .it.on{background:var(--roseGoldH);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.ribbon i{font-style:normal;color:#DDB875;margin:0 10px}
+.rb-cap{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:12px;min-height:30px;margin-top:18px;padding:0 20px;text-align:center;font:600 16px/1.4 Manrope;color:var(--muted)}
+.rb-cap b{font:700 12px/1 Unbounded;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-t)}
+.rb-cap span{transition:opacity .35s}
+.rb-cap.fade span{opacity:0}
+@media(max-width:600px){.rb-cap{font-size:14.5px;flex-direction:column;gap:6px}}
+.ribbon .track{display:flex;width:max-content;animation:marquee 44s linear infinite}
+.ribbon .track.rev{animation-direction:reverse}
+@keyframes marquee{to{transform:translateX(-33.333%)}}
 
 /* ===== СЕКЦИИ И СТЕКЛО ===== */
 section{position:relative;padding:clamp(80px,10vw,140px) 0}
@@ -229,6 +238,27 @@ section{position:relative;padding:clamp(80px,10vw,140px) 0}
 .card p{color:var(--muted);max-width:440px;position:relative}
 .card .tag{display:inline-block;margin-top:26px;padding:8px 16px;border-radius:999px;background:var(--roseGoldH);color:var(--ink);font-weight:800;font-size:13px;position:relative}
 .card .big{position:absolute;right:-10px;bottom:-40px;font:800 180px/1 Unbounded;color:rgba(184,147,90,.09);pointer-events:none}
+.paths{align-items:start}
+.path{border-bottom:0}
+.path>summary{display:block;padding:0;font:inherit;border-radius:24px;outline-offset:6px}
+.path>summary:hover{color:inherit}
+.path>summary:hover h3{color:var(--rose-t)}
+.card h3{transition:color .3s}
+.card .path p{padding:0}
+.path-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;position:relative}
+.path-foot .tag{margin-top:0}
+.path-open{display:inline-flex;align-items:center;gap:14px;padding:4px 4px 4px 22px;border-radius:999px;background:var(--roseGoldH);background-size:200% 100%;background-position:0 0;box-shadow:0 8px 20px rgba(122,88,41,.16);font-weight:800;font-size:14.5px;color:var(--ink);transition:background-position .8s var(--ease),box-shadow .4s}
+.path>summary:hover .path-open{background-position:100% 0;box-shadow:0 12px 26px rgba(122,88,41,.24)}
+.path-open i{width:38px;height:38px;background:rgba(255,250,240,.85);border:0}
+.path-open i::before{color:var(--ink)}
+@media(max-width:600px){.path-foot{display:flex}.path-open{flex:1;justify-content:space-between;white-space:nowrap;font-size:13px;gap:10px;padding-left:18px}}
+.path:not([open]) .path-open i{animation:pathPulse 2.4s var(--ease) infinite}
+@keyframes pathPulse{0%,100%{box-shadow:0 0 0 0 rgba(184,147,90,.35)}50%{box-shadow:0 0 0 8px rgba(184,147,90,0)}}
+.plan{list-style:none;margin:26px 0 4px;padding:24px 0 0;border-top:1px solid rgba(184,147,90,.3);display:grid;gap:14px;position:relative;counter-reset:st}
+.plan li{counter-increment:st;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;color:var(--ink);font-weight:600;line-height:1.5}
+.plan li::before{content:counter(st,decimal-leading-zero);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 Unbounded;background:var(--roseGoldH);color:var(--ink);box-shadow:0 6px 14px rgba(122,88,41,.16)}
+.plan li span{padding-top:9px}
+.plan li small{display:block;margin-top:4px;color:var(--muted);font-weight:500;font-size:15px}
 @media(max-width:800px){.paths{grid-template-columns:1fr}.card{padding:32px 26px}.card .big{font-size:140px;bottom:-30px}}
 
 /* что даём */
@@ -382,7 +412,7 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
         </div>
         <p class="cta-note rv d3">Анкета в Telegram-боте — займёт пару минут</p>
         <ul class="facts rv d3" aria-label="Условия" style="list-style:none">
-          <li class="chip"><b>18+</b></li>
+          <li class="chip">От 18 лет</li>
           <li class="chip">Любая страна</li>
           <li class="chip">Опыт не нужен</li>
           <li class="chip">Нужен только телефон</li>
@@ -403,7 +433,7 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
     </div>
   </section>
 
-  <div class="ribbon-wrap"><div class="ribbon" aria-hidden="true"><div class="track"><span>Обучение<i>✦</i></span><span>Продюсирование<i>✦</i></span><span>Авторская стратегия<i>✦</i></span><span>Бонусы и подарки<i>✦</i></span><span>18+<i>✦</i></span><span>Любая страна<i>✦</i></span><span>Опыт не нужен<i>✦</i></span><span>Нужен только телефон<i>✦</i></span><span>Обучение<i>✦</i></span><span>Продюсирование<i>✦</i></span><span>Авторская стратегия<i>✦</i></span><span>Бонусы и подарки<i>✦</i></span><span>18+<i>✦</i></span><span>Любая страна<i>✦</i></span><span>Опыт не нужен<i>✦</i></span><span>Нужен только телефон<i>✦</i></span></div></div></div>
+  <div class="ribbon-wrap"><div class="ribbon"><div class="track"><span class="it" tabindex="0" data-i="Научим всему — от первого эфира до уверенной работы в LIVE">Обучение</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Разбираем каждый эфир, учимся и улучшаем качество">Продюсирование</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Личный план развития под твою точку старта">Авторская стратегия</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Денежные бонусы и ценные подарки для наших стримеров">Бонусы и подарки</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Из любой страны, возраст — от 18 лет">От 18 лет</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Работаем со стримерами из любой страны">Любая страна</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Развиваем стримеров с нуля">Опыт не нужен</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Дорогая камера и свет для старта не нужны">Нужен только телефон</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Научим всему — от первого эфира до уверенной работы в LIVE">Обучение</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Разбираем каждый эфир, учимся и улучшаем качество">Продюсирование</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Личный план развития под твою точку старта">Авторская стратегия</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Денежные бонусы и ценные подарки для наших стримеров">Бонусы и подарки</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Из любой страны, возраст — от 18 лет">От 18 лет</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Работаем со стримерами из любой страны">Любая страна</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Развиваем стримеров с нуля">Опыт не нужен</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Дорогая камера и свет для старта не нужны">Нужен только телефон</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Научим всему — от первого эфира до уверенной работы в LIVE">Обучение</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Разбираем каждый эфир, учимся и улучшаем качество">Продюсирование</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Личный план развития под твою точку старта">Авторская стратегия</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Денежные бонусы и ценные подарки для наших стримеров">Бонусы и подарки</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Из любой страны, возраст — от 18 лет">От 18 лет</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Работаем со стримерами из любой страны">Любая страна</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Развиваем стримеров с нуля">Опыт не нужен</span><i aria-hidden="true">✦</i><span class="it" tabindex="0" data-i="Дорогая камера и свет для старта не нужны">Нужен только телефон</span><i aria-hidden="true">✦</i></div></div><p class="rb-cap" aria-live="polite"><b>Наведи на пункт</b><span>и узнаешь подробнее</span></p></div>
 
   <!-- 2. Два пути -->
   <section id="paths">
@@ -415,17 +445,36 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
       </div>
       <div class="paths">
         <article class="card rv tilt">
-          <span class="num">ПУТЬ 01</span>
-          <h3>С нуля</h3>
-          <p>Никогда не стримила? Научим всему — от первого эфира до уверенной работы в LIVE. Нужны только желание и телефон.</p>
-          <span class="tag">Обучение</span>
+          <details class="path">
+            <summary>
+              <span class="num">ПУТЬ 01</span>
+              <h3>С нуля</h3>
+              <p>Никогда не стримила? Научим всему — от первого эфира до уверенной работы в LIVE. Нужны только желание и телефон.</p>
+              <span class="path-foot"><span class="path-open">Как проходит продюсирование<i aria-hidden="true"></i></span></span>
+            </summary>
+            <ol class="plan">
+              <li><span>Знакомимся с тобой</span></li>
+              <li><span>Создаём тебе аккаунт, готовый для стримов</span></li>
+              <li><span>Даём полное обучение с нуля — до полноценного стримера</span></li>
+              <li><span>Запускаем тестовый период на 7 дней<small>После каждого эфира разбираем ошибки, учимся и улучшаем качество.</small></span></li>
+            </ol>
+          </details>
           <span class="big" aria-hidden="true">01</span>
         </article>
         <article class="card rv d1 tilt">
-          <span class="num">ПУТЬ 02</span>
-          <h3>Уже стримишь</h3>
-          <p>Уже выходишь в LIVE? Возьмём в команду и поможем вырасти: продюсирование, личная стратегия и поддержка агентства.</p>
-          <span class="tag">Продюсирование</span>
+          <details class="path">
+            <summary>
+              <span class="num">ПУТЬ 02</span>
+              <h3>Уже стримишь</h3>
+              <p>Уже выходишь в LIVE? Возьмём в команду и поможем вырасти: продюсирование, личная стратегия и поддержка агентства.</p>
+              <span class="path-foot"><span class="path-open">Как проходит развитие<i aria-hidden="true"></i></span></span>
+            </summary>
+            <ol class="plan">
+              <li><span>Знакомимся с тобой</span></li>
+              <li><span>Оцениваем твой потенциал и составляем план развития</span></li>
+              <li><span>Обсуждаем условия и дополнительные подарки</span></li>
+            </ol>
+          </details>
           <span class="big" aria-hidden="true">02</span>
         </article>
       </div>
@@ -472,7 +521,7 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
         <h2 class="display rv d1">Порог входа — <span class="accent">ты сама</span></h2>
       </div>
       <div class="who rv">
-        <div><b class="gold">18+</b><span>возраст — от 18 лет</span></div>
+        <div><b class="gold">От 18</b><span>лет — возраст для старта</span></div>
         <div><b class="gold">Любая</b><span>страна — работаем со всеми</span></div>
         <div><b class="gold">0</b><span>опыта нужно для старта</span></div>
         <div><b class="gold">1</b><span>телефон — и можно начинать</span></div>
@@ -730,6 +779,22 @@ function motion() {
   // сияние финального блока поднимается навстречу
   gsap.fromTo(".final .box", { backgroundPosition: "50% 40px, 0 0" }, { backgroundPosition: "50% 0px, 0 0", ease: "none", scrollTrigger: { trigger: ".final", start: "top bottom", end: "center center", scrub: .6 } });
 }
+</script>
+<script>
+(() => {
+  const rib = document.querySelector(".ribbon"), cap = document.querySelector(".rb-cap"), b = cap.querySelector("b"), sp = cap.querySelector("span");
+  let t;
+  if (matchMedia("(hover: none)").matches) { b.textContent = "Нажми на пункт"; }
+  const show = (el) => {
+    rib.querySelectorAll(".it.on").forEach((x) => x.classList.remove("on")); el.classList.add("on");
+    cap.classList.add("fade"); clearTimeout(t);
+    setTimeout(() => { b.textContent = el.textContent; sp.textContent = el.dataset.i; cap.classList.remove("fade"); }, 180);
+  };
+  rib.addEventListener("mouseover", (e) => { const el = e.target.closest(".it"); if (el) show(el); });
+  rib.addEventListener("focusin", (e) => { const el = e.target.closest(".it"); if (el) show(el); });
+  rib.addEventListener("click", (e) => { const el = e.target.closest(".it"); if (!el) return; show(el); rib.classList.add("hold"); clearTimeout(t); t = setTimeout(() => { rib.classList.remove("hold"); el.classList.remove("on"); }, 4000); });
+  rib.addEventListener("mouseleave", () => rib.querySelectorAll(".it.on").forEach((x) => x.classList.remove("on")));
+})();
 </script>
 </body>
 </html>

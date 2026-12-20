@@ -81,9 +81,10 @@ h2.display{font-size:clamp(28px,4.2vw,52px);margin:18px 0 20px}
 /* тонкая золотая линия медленно бежит по краю главной кнопки и финальной рамки */
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes orbit{to{--ang:360deg}}
-.btn-gold::before,.final .box::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+.hero .btn-gold::before,.final .btn-gold::before,.final .box::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
   background:conic-gradient(from var(--ang),transparent 0 52%,rgba(221,184,117,.28) 68%,#DDB875 83%,#FFF3D6 88%,#DDB875 93%,transparent 99%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 6s linear infinite}
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 6s linear infinite paused}
+.hero .btn-gold.live::before,.final .btn-gold.live::before,.final .box.live::before{animation-play-state:running}
 .final .box::before{padding:2px;animation-duration:12s}
 .btn-ghost{border:1px solid rgba(27,26,28,.14);color:var(--ink);background:rgba(255,248,236,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .btn-ghost:hover{border-color:var(--rose);transform:translateY(-2px);box-shadow:0 12px 34px rgba(184,147,90,.2)}
@@ -557,27 +558,9 @@ if (fine && !reduce) {
   const ph = document.querySelector(".phone"); if (ph) tilt(ph, 10);
 }
 
-// мягкая прокрутка с инерцией (только мышь/тачпад на компьютере)
-if (fine && !reduce) {
-  let target = scrollY, cur = scrollY, raf = 0, last = 0;
-  const max = () => document.documentElement.scrollHeight - innerHeight;
-  const loop = (t) => {
-    const dt = last ? Math.min(64, t - last) : 16.7; last = t;
-    cur += (target - cur) * (1 - Math.pow(0.9, dt / 16.7));
-    if (Math.abs(target - cur) < 0.5) { cur = target; raf = 0; last = 0; } else raf = requestAnimationFrame(loop);
-    scrollTo({ top: cur, behavior: "instant" });
-  };
-  addEventListener("wheel", (e) => {
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    e.preventDefault();
-    const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
-    if (!raf) cur = target = scrollY;
-    target = Math.max(0, Math.min(max(), target + d));
-    if (!raf) raf = requestAnimationFrame(loop);
-  }, { passive: false });
-  // клавиши, полоса прокрутки, ссылки меню — синхронизировать цель
-  addEventListener("scroll", () => { if (!raf) cur = target = scrollY; }, { passive: true });
-}
+// золотая линия работает, только пока кнопка или рамка видны на экране
+const lio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("live", e.isIntersecting)));
+document.querySelectorAll(".hero .btn-gold, .final .btn-gold, .final .box").forEach((el) => lio.observe(el));
 
 // счётчики сумм
 const fmt = (n) => n.toLocaleString("ru-RU").replace(/\u00a0/g, " ");

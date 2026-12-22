@@ -80,6 +80,8 @@ body::before{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:non
 .accent{font-family:Unbounded,sans-serif;font-style:normal;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:-.01em}
 h2.display{font-size:clamp(28px,4.2vw,52px);margin:18px 0 20px}
 h2.display .accent{display:block}
+.sec-head.big h2.display{font-size:clamp(36px,5.6vw,72px);margin-top:0}
+.sec-head.big h2.display .accent{font-size:clamp(17px,2.2vw,28px);line-height:1.25;margin-top:14px}
 @media(max-width:600px){.wide-only{display:none}}
 .lead{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:620px}
 /* заголовки разделов открываются снизу вверх, как занавес */
@@ -318,7 +320,7 @@ section{position:relative;padding:clamp(80px,10vw,140px) 0}
 .case-shot{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:var(--muted);font:600 14px/1.4 Manrope;border-radius:18px}
 .case-shot img{width:100%;height:auto;aspect-ratio:590/776;object-fit:cover;border-radius:18px;border:1px solid rgba(184,147,90,.45);box-shadow:0 12px 28px rgba(90,68,40,.16);margin-bottom:10px;transition:transform .5s var(--ease)}
 .case-shot:hover img{transform:translateY(-4px)}
-.results.one{grid-template-columns:1fr}
+.results.one{grid-template-columns:1fr}.results[hidden]{display:none}
 .case.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .case.flip .case-photo{order:2}
 .case.flip .case-body{padding:8px 0 8px clamp(0px,1.6vw,20px)}
@@ -610,11 +612,11 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
           <a class="more" href="https://www.tiktok.com/@pixie_xi" target="_blank" rel="noopener" aria-label="Аккаунт Ланы в TikTok: @pixie_xi"><span>TikTok Ланы: @pixie_xi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
-      <div class="results one">
+      <!-- отзывы: показать (убрать hidden), когда девушки пришлют тексты -->
+      <div class="results one" hidden>
         <div class="res quote tilt rv d2">
           <span class="eyebrow">Отзывы</span>
           <p class="q">Что говорят наши девушки</p>
-          <a class="more" href="https://www.instagram.com/stories/highlights/18101835563404259/" target="_blank" rel="noopener"><span>Читать отзывы в Instagram</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
       <p class="res-note rv">Результаты у всех разные: они зависят от регулярности эфиров и работы над собой. Истории целиком — в Instagram агентства.</p>
@@ -624,9 +626,8 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
   <!-- 6. Как начать -->
   <section id="steps" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow rv">Как начать</span>
-        <h2 class="display rv d1">Три шага <span class="accent">до первого эфира</span></h2>
+      <div class="sec-head center big">
+        <h2 class="display rv">Как начать <span class="accent">Три шага до первого эфира</span></h2>
       </div>
       <ol class="steps" style="list-style:none">
         <li class="steps-line" aria-hidden="true"><i></i></li>
@@ -715,7 +716,10 @@ new IntersectionObserver(([e]) => { atFinal = e.isIntersecting; stickyUpd(); }, 
 
 // появление при прокрутке
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-$$(".rv").forEach((el) => io.observe(el));
+$$(".rv").forEach((el) => { if (!el.matches("h2.display")) io.observe(el); });
+// заголовки закрыты «шторкой» (clip-path), браузер считает их невидимыми — следим за их блоком
+const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.querySelectorAll("h2.display.rv").forEach((h) => h.classList.add("in")); hio.unobserve(e.target); } }), { threshold: .35 });
+$$("h2.display.rv").forEach((h) => hio.observe(h.parentElement));
 const showVisible = () => $$(".rv:not(.in)").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { el.classList.add("in"); io.unobserve(el); } });
 requestAnimationFrame(showVisible); setTimeout(showVisible, 600);
 

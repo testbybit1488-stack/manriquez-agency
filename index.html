@@ -298,6 +298,43 @@ section{position:relative;padding:clamp(80px,10vw,140px) 0}
 .res-note{margin-top:22px;font-size:14px;color:var(--muted);max-width:640px}
 @media(max-width:900px){.results{grid-template-columns:1fr}}
 
+/* кейс: фото + сумма + подтверждения */
+.case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:22px;padding:clamp(16px,2vw,26px);border-radius:36px;border:1px solid rgba(255,248,236,.5);
+  background:radial-gradient(90% 90% at 100% 0%,rgba(221,184,117,.34),transparent 60%),linear-gradient(160deg,rgba(255,248,236,.56),rgba(255,248,236,.26));box-shadow:var(--shadow)}
+.case-photo{padding:3px;border-radius:28px;background:linear-gradient(140deg,#F6E7C8,#B8935A 35%,#EAD3A4 60%,#8A6838);box-shadow:0 22px 50px rgba(90,68,40,.22)}
+.case-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:25px}
+.case-body{padding:8px clamp(0px,1.6vw,20px) 8px 0}
+.case-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.case-tag{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;border:1px solid rgba(212,176,116,.7);background:linear-gradient(180deg,var(--ink-hi),var(--ink-lo));color:#F1DDB6;font:700 13px/1.2 Manrope;white-space:nowrap}
+.case-tag b{font-weight:800}
+.case-tag i{font-style:normal;font-weight:600;opacity:.85;padding-left:10px;border-left:1px solid rgba(241,221,182,.4)}
+@media(max-width:420px){.case-tag{font-size:12px;padding:10px 14px;gap:8px}.case-tag i{padding-left:8px}}
+.case-sum{font:700 clamp(68px,9.4vw,124px)/1 Unbounded;margin:20px 0 6px;font-variant-numeric:tabular-nums}
+.case-sub{font:700 clamp(17px,1.7vw,22px)/1.3 Unbounded;color:var(--ink);text-wrap:balance}
+.case-path{list-style:none;margin:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:20px}
+.case-path b{display:block;margin-bottom:4px;font:700 12px/1.4 Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-t)}
+.case-path li{color:var(--ink);line-height:1.5}
+.case-proof{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:460px}
+.case-shot{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:var(--muted);font:600 14px/1.4 Manrope;border-radius:18px}
+.case-shot img{width:100%;height:auto;aspect-ratio:590/776;object-fit:cover;border-radius:18px;border:1px solid rgba(184,147,90,.45);box-shadow:0 12px 28px rgba(90,68,40,.16);margin-bottom:10px;transition:transform .5s var(--ease)}
+.case-shot:hover img{transform:translateY(-4px)}
+.results.one{grid-template-columns:1fr}
+.case.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.case.flip .case-photo{order:2}
+.case.flip .case-body{padding:8px 0 8px clamp(0px,1.6vw,20px)}
+.case-photo{position:relative}
+.case-sum.long{font-size:clamp(52px,6.8vw,92px);white-space:nowrap}
+.case-proof.mix{grid-template-columns:1.25fr 1fr;max-width:540px;align-items:start}
+.case-proof.mix .col{display:grid;gap:14px}
+.case-proof.mix img{aspect-ratio:auto}
+.case-dlg{margin:auto;border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+.case-dlg::backdrop{background:rgba(47,43,41,.82)}
+.case-dlg img{height:auto;width:auto;max-width:min(92vw,900px);max-height:86vh;border-radius:22px}
+.case-dlg button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--roseGoldH);color:var(--ink);font:600 24px/1 Manrope;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+@media(min-width:901px){.case-photo{align-self:stretch;position:relative;min-height:560px}.case-photo img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);aspect-ratio:auto;object-position:48% 50%}}
+@media(max-width:900px){.case{grid-template-columns:1fr}.case-body{padding:0 6px 8px}.case-proof{max-width:none}.case.flip{grid-template-columns:1fr}.case.flip .case-photo{order:0}.case.flip .case-body{padding:0 6px 8px}.case-proof.mix{max-width:none}}
+@media(max-width:420px){.case-path{grid-template-columns:1fr;gap:14px}}
+
 /* шаги */
 .steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
 .steps-line{position:absolute;left:30px;right:30px;top:-18px;height:1px;background:rgba(184,147,90,.18)}
@@ -536,19 +573,42 @@ footer img{height:36px;width:auto;filter:brightness(.82) contrast(1.12) saturate
         <span class="eyebrow rv">Результаты</span>
         <h2 class="display rv d1">Результаты наших девушек <span class="accent">говорят за нас</span></h2>
       </div>
-      <div class="results">
-        <div class="res tilt rv">
-          <span class="eyebrow">Маша</span>
-          <div class="sum gold" data-count="2" data-pre="$" data-post="K">$2K</div>
-          <p>Результат Маши, стримера агентства.</p>
-          <a class="more" href="https://www.instagram.com/stories/highlights/18014175710778804/" target="_blank" rel="noopener"><span>Смотреть историю</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <article class="case rv">
+        <div class="case-photo"><img src="assets/cases/masha_photo.webp" loading="lazy" decoding="async" width="880" height="1100" alt="Маша, стример агентства"></div>
+        <div class="case-body">
+          <div class="case-top"><span class="eyebrow">Кейс: Маша</span><span class="case-tag"><b>С нуля</b><i>Продюсирование</i></span></div>
+          <div class="case-sum gold" data-count="2" data-pre="$" data-post="K">$2K</div>
+          <p class="case-sub">за первый месяц в TikTok LIVE</p>
+          <ul class="case-path">
+            <li><b>Было</b>Пришла с другой платформы. В&nbsp;TikTok не стримила никогда.</li>
+            <li><b>Стало</b>Уже за первый месяц забрала 2&nbsp;000&nbsp;долларов.</li>
+          </ul>
+          <div class="case-proof">
+            <button class="case-shot" type="button"><img src="assets/cases/masha_rewards.webp" loading="lazy" decoding="async" width="590" height="776" alt="Экран TikTok: доступные награды 2062.87 USD">Награды в TikTok</button>
+            <button class="case-shot" type="button"><img src="assets/cases/masha_live.webp" loading="lazy" decoding="async" width="589" height="775" alt="Маша в прямом эфире, на экране анимация подарка">Подарок в эфире</button>
+          </div>
         </div>
-        <div class="res tilt rv d1">
-          <span class="eyebrow">За 3 недели</span>
-          <div class="sum gold" data-count="3500" data-pre="$" data-post="">$3 500</div>
-          <p>Результат за три недели работы с агентством.</p>
-          <a class="more" href="https://www.instagram.com/stories/highlights/18123314243073171/" target="_blank" rel="noopener"><span>Смотреть историю</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="case flip rv">
+        <div class="case-photo"><img src="assets/cases/lana_photo.webp" loading="lazy" decoding="async" width="720" height="900" alt="Лана, стример агентства"></div>
+        <div class="case-body">
+          <div class="case-top"><span class="eyebrow">Кейс: Лана</span><span class="case-tag"><b>С нуля</b><i>Продюсирование</i></span></div>
+          <div class="case-sum long gold" data-count="3500" data-pre="$" data-post="">$3 500</div>
+          <p class="case-sub">за 3 недели с агентством</p>
+          <ul class="case-path">
+            <li><b>Было</b>Стабильные $300–400 в&nbsp;месяц на другой платформе. На большие результаты не надеялась.</li>
+            <li><b>Стало</b>Начала с нами 7&nbsp;ноября и за 3&nbsp;недели заработала $3&nbsp;500.</li>
+          </ul>
+          <div class="case-proof mix">
+            <div class="col">
+              <button class="case-shot" type="button"><img src="assets/cases/lana_rewards.webp" loading="lazy" decoding="async" width="1000" height="466" alt="Экран TikTok: доступные награды 3179.88 USD">Награды в TikTok</button>
+              <button class="case-shot" type="button"><img src="assets/cases/lana_november.webp" loading="lazy" decoding="async" width="1000" height="240" alt="Транзакции за ноябрь 2026: зачисление 3725.17 USD, вывод 1500.00 USD">Зачислено за ноябрь</button>
+            </div>
+            <button class="case-shot" type="button"><img src="assets/cases/lana_stream.webp" loading="lazy" decoding="async" width="591" height="634" alt="Итоги эфира: 29K зрителей, 443 новых подписчика, награда за эфир 662.33 доллара">Самый крупный эфир: $662</button>
+          </div>
         </div>
+      </article>
+      <div class="results one">
         <div class="res quote tilt rv d2">
           <span class="eyebrow">Отзывы</span>
           <p class="q">Что говорят наши девушки</p>
@@ -794,6 +854,15 @@ function motion() {
   rib.addEventListener("focusin", (e) => { const el = e.target.closest(".it"); if (el) show(el); });
   rib.addEventListener("click", (e) => { const el = e.target.closest(".it"); if (!el) return; show(el); rib.classList.add("hold"); clearTimeout(t); t = setTimeout(() => { rib.classList.remove("hold"); el.classList.remove("on"); }, 4000); });
   rib.addEventListener("mouseleave", () => rib.querySelectorAll(".it.on").forEach((x) => x.classList.remove("on")));
+})();
+</script>
+<dialog class="case-dlg" aria-label="Скриншот крупно"><img alt=""><button type="button" aria-label="Закрыть">×</button></dialog>
+<script>
+(() => {
+  const dlg = document.querySelector(".case-dlg"), img = dlg.querySelector("img");
+  document.querySelectorAll(".case-shot").forEach((b) => b.addEventListener("click", () => {
+    const i = b.querySelector("img"); img.src = i.src; img.alt = i.alt; dlg.showModal(); }));
+  dlg.addEventListener("click", (e) => { if (e.target !== img) dlg.close(); });
 })();
 </script>
 </body>
